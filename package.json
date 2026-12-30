@@ -1,0 +1,18 @@
+{
+  "name": "uangsaku",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pencatat pendapatan dan pengeluaran dengan Express dan HTML, CSS, JavaScript.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#034561">
+  <title>UangSaku | Catatan keuangan</title>
+  <link rel="icon" type="image/png" href="assets/uangsaku-logo.png">
+  <link rel="preload" href="assets/plus-jakarta-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#list-heading">Lewati ke daftar transaksi</a>
+  <header class="site-header">
+    <div class="header-inner"><img class="brand-logo" src="assets/uangsaku-logo.png" alt="UangSaku" width="190" height="63"><time id="today"></time></div>
+  </header>
+  <main>
+    <div class="page-heading"><div><p class="page-kicker">Pendapatan &amp; pengeluaran</p><h1>Catatan keuangan</h1></div><button class="button primary" id="open-add" type="button"><span aria-hidden="true">+</span> Tambah transaksi</button></div>
+    <section class="overview" aria-label="Ringkasan transaksi">
+      <div class="summary-metrics"><div class="summary-figure"><h2>Pendapatan</h2><p class="total-amount income-amount" id="total-income">Rp0</p></div><div class="summary-figure"><h2>Pengeluaran</h2><p class="total-amount" id="total-expense">Rp0</p></div><div class="summary-figure"><h2>Selisih</h2><p class="total-amount" id="total-balance">Rp0</p></div></div><p class="total-foot" id="total-foot">0 transaksi pada periode ini.</p><label class="period-label" for="month-filter"><span>Periode catatan</span><select id="month-filter"></select></label>
+    </section>
+    <section class="ledger" aria-labelledby="list-heading">
+      <div class="list-heading"><div><h2 id="list-heading" tabindex="-1">Daftar transaksi</h2><span id="visible-count">0 catatan</span></div><span class="sort-note">Tanggal terbaru</span></div>
+      <div class="type-filters" id="type-filters" role="group" aria-label="Filter jenis transaksi"><button type="button" data-type="" aria-pressed="true" class="on">Semua</button><button type="button" data-type="pendapatan" aria-pressed="false">Pendapatan</button><button type="button" data-type="pengeluaran" aria-pressed="false">Pengeluaran</button></div>
+      <div class="list-filters"><label class="search-field"><span class="sr-only">Cari transaksi</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="search" placeholder="Cari nama transaksi…" autocomplete="off"></label><label class="category-filter"><span class="sr-only">Filter kategori</span><select id="category-filter"><option value="">Semua kategori</option></select></label><button class="reset-button" id="reset-filter" type="button" hidden>Reset filter</button></div>
+      <div class="column-labels" aria-hidden="true"><span>Tanggal</span><span>Transaksi</span><span>Nominal</span><span>Aksi</span></div>
+      <p id="loading" class="state-message" role="status">Memuat catatan transaksi…</p>
+      <div class="error-state" id="load-error" role="alert" hidden><h3>Catatan belum bisa dimuat</h3><p id="load-error-text"></p><button class="button secondary" id="retry" type="button">Coba lagi</button></div>
+      <ul id="expense-list" aria-label="Daftar transaksi keuangan"></ul>
+      <div class="empty-state" id="empty-state" hidden><span class="empty-currency" aria-hidden="true">Rp</span><h3 id="empty-title">Mulai dari transaksi pertamamu</h3><p id="empty-description">Catat uang yang masuk atau pengeluaran hari ini.</p><button class="button primary" id="empty-add" type="button">Tambah transaksi pertama</button></div>
+    </section>
+    <p class="footer-note">Nominal dalam rupiah. Catatan bisa diubah kapan pun.</p>
+  </main>
+  <div class="notice" id="notice" role="status" hidden><span id="notice-text"></span><button type="button" id="dismiss-notice" aria-label="Tutup pemberitahuan">×</button></div>
+
+  <dialog id="expense-dialog" aria-labelledby="form-title">
+    <div class="dialog-heading"><div><h2 id="form-title">Tambah transaksi</h2><p id="form-description">Catat pendapatan atau pengeluaranmu.</p></div><button class="close-button" type="button" data-close-form aria-label="Tutup form">×</button></div>
+    <form id="expense-form" novalidate>
+      <fieldset class="type-field"><legend>Jenis transaksi</legend><div class="type-options"><label><input type="radio" name="jenis" value="pengeluaran" checked> Pengeluaran</label><label><input type="radio" name="jenis" value="pendapatan"> Pendapatan</label></div></fieldset>
+      <div class="field"><label for="judul">Nama transaksi</label><input id="judul" name="judul" type="text" maxlength="100" placeholder="Misalnya, makan siang atau uang saku" aria-describedby="judul-error" required><span class="field-error" id="judul-error"></span></div>
+      <div class="field"><label for="nominal">Nominal</label><div class="amount-input"><span aria-hidden="true">Rp</span><input id="nominal" name="nominal" type="number" min="1" max="10000000000" step="1" inputmode="numeric" placeholder="25000" aria-describedby="nominal-hint nominal-error" required></div><span class="field-hint" id="nominal-hint">Masukkan angka tanpa titik atau koma.</span><span class="field-error" id="nominal-error"></span></div>
+      <div class="form-row"><div class="field"><label for="kategori">Kategori</label><select id="kategori" name="kategori" required aria-describedby="kategori-error"><option value="">Pilih kategori</option></select><span class="field-error" id="kategori-error"></span></div><div class="field"><label for="tanggal">Tanggal</label><input id="tanggal" name="tanggal" type="date" min="2000-01-01" max="2100-12-31" required aria-describedby="tanggal-error"><span class="field-error" id="tanggal-error"></span></div></div>
+      <p class="form-error" id="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="button secondary" type="button" data-close-form>Batal</button><button class="button primary" id="save-expense" type="submit">Simpan transaksi</button></div>
+    </form>
+  </dialog>
+  <dialog id="category-dialog" aria-labelledby="category-title"><div class="dialog-heading"><div><h2 id="category-title">Tambah kategori</h2><p id="category-description">Kategori baru untuk pengeluaran.</p></div><button class="close-button" type="button" data-close-category aria-label="Tutup form kategori">×</button></div><form id="category-form" novalidate><div class="field"><label for="category-name">Nama kategori</label><input id="category-name" type="text" minlength="2" maxlength="40" placeholder="Misalnya, Kesehatan" aria-describedby="category-error" required><span class="field-error" id="category-error" role="alert"></span></div><div class="dialog-actions"><button class="button secondary" type="button" data-close-category>Batal</button><button class="button primary" id="save-category" type="submit">Simpan kategori</button></div></form></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><div class="dialog-heading"><div><h2 id="delete-title">Hapus transaksi?</h2><p>Catatan ini akan dihapus dari daftar.</p></div><button class="close-button" type="button" data-close-delete aria-label="Tutup konfirmasi hapus">×</button></div><div class="delete-detail"><strong id="delete-name"></strong><span id="delete-amount"></span></div><p class="form-error" id="delete-error" role="alert" hidden></p><div class="dialog-actions"><button class="button secondary" type="button" id="cancel-delete" data-close-delete>Batal</button><button class="button danger" type="button" id="confirm-delete">Ya, hapus</button></div></dialog>
+</body>
+</html>
